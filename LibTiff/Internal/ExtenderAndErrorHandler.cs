@@ -83,6 +83,22 @@ namespace BitMiracle.LibTiff.Classic
 #else
         private
 #endif
+ static Tiff Open(Stream stream, string mode)
+        {
+            Tiff tif = ClientOpen("stream", mode, stream, new TiffStream());
+            if (tif == null)
+                stream.Dispose();
+            else
+                tif.m_fileStream = stream;
+
+            return tif;
+        }
+
+#if THREAD_SAFE_LIBTIFF
+        public
+#else
+        private
+#endif
  static Tiff ClientOpen(string name, string mode, object clientData, TiffStream stream, TiffErrorHandler errorHandler)
         {
             return ClientOpen(name, mode, clientData, stream, errorHandler, null);
