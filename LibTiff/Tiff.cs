@@ -5997,10 +5997,10 @@ namespace BitMiracle.LibTiff.Classic
                 array[offset] += (bytes[1] & 0xFF) << 8;
                 array[offset] += (bytes[2] & 0xFF) << 16;
                 array[offset] += (bytes[3] & 0xFF) << 24;
-                array[offset] += (bytes[4] & 0xFF) << 32;
-                array[offset] += (bytes[5] & 0xFF) << 40;
-                array[offset] += (bytes[6] & 0xFF) << 48;
-                array[offset] += bytes[7] << 56;
+                array[offset] += (long)(bytes[4] & 0xFF) << 32;
+                array[offset] += (long)(bytes[5] & 0xFF) << 40;
+                array[offset] += (long)(bytes[6] & 0xFF) << 48;
+                array[offset] += (long)bytes[7] << 56;
             }
         }
 
