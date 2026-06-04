@@ -5810,7 +5810,7 @@ namespace BitMiracle.LibTiff.Classic
             byte[] bytes = BitConverter.GetBytes(value);
             int[] ints = new int[2];
             ints[0] = BitConverter.ToInt32(bytes, 0);
-            ints[0] = BitConverter.ToInt32(bytes, sizeof(int));
+            ints[1] = BitConverter.ToInt32(bytes, sizeof(int));
 
             SwabArrayOfLong(ints, 2);
 
